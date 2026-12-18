@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ondasoul Markenwelt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: einspaltiges Markenblatt, Logo zuerst, dann Farben, Schrift, Tonalität */
+:root {
+  --bg: #f1f7f7; --surface: #ffffff; --ink: #072a39; --muted: #4b6a75; --line: #d3e4e6; --accent: #0b6e80;
+  --deep: #041f2d; --deep-2: #0a4a5e; --deep-ink: #e8f6f6; --wave: #2fb3b0; --sun: #f0a868;
+  --f-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --f-body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #041a25; --surface: #082636; --ink: #e4f3f4; --muted: #86a7b1; --line: #143d50; --accent: #3cc8c2; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #041a25; --surface: #082636; --ink: #e4f3f4; --muted: #86a7b1; --line: #143d50; --accent: #3cc8c2; color-scheme: dark; }
+* { box-sizing: border-box; }
+html { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 960px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 72px; display: grid; gap: 56px; }
+h1, h2 { font-family: var(--f-display); font-weight: 400; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(44px, 7vw, 80px); line-height: 1; }
+h2 { font-size: 34px; margin-bottom: 18px; }
+.label { font-family: var(--f-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+p { max-width: 62ch; margin: 0; }
+.back { color: var(--accent); font-size: 14px; }
+.logos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 720px) { .logos { grid-template-columns: minmax(0, 1fr); } }
+.tile { border-radius: 16px; padding: 28px 20px; display: grid; place-items: center; gap: 12px; min-height: 180px; border: 1px solid var(--line); }
+.tile.light { background: #ffffff; color: #072a39; }
+.tile.dark { background: linear-gradient(180deg, #041f2d, #0a4a5e); color: #e8f6f6; border-color: transparent; }
+.tile.mark { background: var(--surface); color: var(--ink); }
+.tile .cap { font-family: var(--f-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; opacity: .6; }
+.lockup { display: flex; align-items: center; gap: 12px; }
+.lockup svg { width: 44px; height: 44px; }
+.wordmark { font-weight: 300; font-size: 30px; line-height: 1; letter-spacing: .01em; }
+.wordmark em { font-family: var(--f-display); font-style: italic; font-weight: 400; font-size: 1.12em; color: #2fb3b0; }
+.tile.light .wordmark em { color: #0b6e80; }
+.big-mark svg { width: 96px; height: 96px; }
+.swatches { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 720px) { .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sw { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+.sw .chip { height: 96px; }
+.sw .meta { padding: 10px 12px; display: grid; gap: 2px; }
+.sw b { font-weight: 600; }
+.sw code { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+.sw span { font-size: 13px; color: var(--muted); line-height: 1.35; }
+.type { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 720px) { .type { grid-template-columns: minmax(0, 1fr); } }
+.type > div { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: grid; gap: 8px; min-width: 0; }
+.spec-display { font-family: var(--f-display); font-size: 56px; line-height: 1; }
+.spec-body { font-size: 22px; font-weight: 300; }
+.voice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 720px) { .voice { grid-template-columns: minmax(0, 1fr); } }
+.voice > div { border-top: 2px solid var(--accent); padding-top: 12px; display: grid; gap: 6px; }
+.voice .no { border-top-color: var(--line); }
+.voice q { font-family: var(--f-display); font-size: 24px; line-height: 1.2; quotes: "„" "“"; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 48 48">
+    <defs><clipPath id="c"><circle cx="24" cy="24" r="19"/></clipPath></defs>
+    <circle cx="24" cy="18" r="6" fill="#f0a868"/>
+    <g clip-path="url(#c)">
+      <path d="M2 27 C 10 22, 16 32, 24 27 S 38 22, 46 27 V48 H2 Z" fill="#2fb3b0"/>
+      <path d="M2 33 C 10 29, 16 37, 24 33 S 38 29, 46 33 V48 H2 Z" fill="#0b6e80"/>
+    </g>
+    <circle cx="24" cy="24" r="19" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  </symbol>
+</svg>
+<div class="wrap">
+  <header style="display:grid;gap:14px">
+    <a class="back" href="index.html">← Zur Buchungsseite</a>
+    <span class="label">Markenwelt · Entwurf v1</span>
+    <h1>ondasoul</h1>
+    <p><i>Onda</i> ist die Welle. Das Zeichen zeigt eine Abendsonne, die über zwei Wellen steht: der Moment zwischen Einatmen und Ausatmen. Die Marke ist ruhig, weit und klar, wie der Blick aufs offene Meer.</p>
+  </header>
+
+  <section>
+    <h2>Logo</h2>
+    <div class="logos">
+      <div class="tile light"><div class="lockup"><svg><use href="#mark"/></svg><span class="wordmark">onda<em>soul</em></span></div><span class="cap">Auf hell</span></div>
+      <div class="tile dark"><div class="lockup"><svg><use href="#mark"/></svg><span class="wordmark">onda<em>soul</em></span></div><span class="cap">Auf Tiefsee</span></div>
+      <div class="tile mark"><div class="big-mark"><svg><use href="#mark"/></svg></div><span class="cap">Zeichen allein · Avatar</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Farben</h2>
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:#062b3b"></div><div class="meta"><b>Tiefsee</b><code>#062B3B</code><span>Flächen, Hero, Text</span></div></div>
+      <div class="sw"><div class="chip" style="background:#0b6e80"></div><div class="meta"><b>Gezeiten</b><code>#0B6E80</code><span>Buttons, Links</span></div></div>
+      <div class="sw"><div class="chip" style="background:#2fb3b0"></div><div class="meta"><b>Lagune</b><code>#2FB3B0</code><span>Akzent, Wellen</span></div></div>
+      <div class="sw"><div class="chip" style="background:#e6f4f3"></div><div class="meta"><b>Gischt</b><code>#E6F4F3</code><span>Hintergründe</span></div></div>
+      <div class="sw"><div class="chip" style="background:#f0a868"></div><div class="meta"><b>Abendsonne</b><code>#F0A868</code><span>Sparsam: Sonne, Hinweise</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Schrift</h2>
+    <div class="type">
+      <div><span class="label">Überschriften · Instrument Serif</span><span class="spec-display">Atme wie das <i>Meer</i>.</span><p style="color:var(--muted);font-size:14px">Für große Zeilen und Zahlen. Kursiv für das eine Wort, das tragen soll.</p></div>
+      <div><span class="label">Text · Hanken Grotesk</span><span class="spec-body">Ein, halten, aus. Komm an, so wie du bist.</span><p style="color:var(--muted);font-size:14px">Für Fließtext, Formulare und Buttons. Light für das Logo, Regular und Medium im Text.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Tonalität</h2>
+    <div class="voice">
+      <div><span class="label">So klingen wir</span><q>Komm 10 Minuten früher und lass den Tag draußen.</q><p style="color:var(--muted);font-size:14px">Warm, direkt, per du. Kurze Sätze. Bilder vom Wasser, nicht vom Esoterik-Regal.</p></div>
+      <div class="no"><span class="label">So nicht</span><q>Aktiviere jetzt dein volles Energiepotenzial!</q><p style="color:var(--muted);font-size:14px">Keine Heilsversprechen, keine Ausrufezeichen, kein Druck.</p></div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

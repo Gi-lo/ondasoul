@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>ondasoul Breathwork</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: tiefblauer Hero-Streifen, der unten in atmende Wellen ausläuft; darunter Buchungsstrecke (links) + mitlaufende Zusammenfassung (rechts)
+   CI ondasoul: Tiefsee #062b3b · Gezeiten #0b6e80 · Lagune #2fb3b0 · Gischt #e6f4f3 · Abendsonne #f0a868 */
+:root {
+  --bg: #f1f7f7;
+  --surface: #ffffff;
+  --surface-2: #e3eff0;
+  --ink: #072a39;
+  --muted: #4b6a75;
+  --line: #d3e4e6;
+  --accent: #0b6e80;
+  --accent-ink: #ffffff;
+  --accent-soft: #dbeff1;
+  --wave: #2fb3b0;
+  --sand: #d98a45;
+  --sand-soft: #fbeadb;
+  --busy: #b7cace;
+  --danger: #b3412f;
+  --danger-soft: #f8e3de;
+  --shadow: 0 1px 2px rgba(6,43,59,.06), 0 12px 32px rgba(6,43,59,.08);
+  /* Hero bleibt in beiden Themes Tiefsee */
+  --deep-1: #041f2d;
+  --deep-2: #0a4a5e;
+  --deep-ink: #e8f6f6;
+  --deep-muted: #9cc4ca;
+  --sun: #f0a868;
+  --f-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --f-body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --r: 16px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #041a25; --surface: #082636; --surface-2: #0c3144; --ink: #e4f3f4; --muted: #86a7b1;
+    --line: #143d50; --accent: #3cc8c2; --accent-ink: #032029; --accent-soft: #0d3d4a; --wave: #2fb3b0;
+    --sand: #f0b47c; --sand-soft: #3a2a1c; --busy: #1d4456; --danger: #ef8a76; --danger-soft: #3a1f1b;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 32px rgba(0,0,0,.3);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #041a25; --surface: #082636; --surface-2: #0c3144; --ink: #e4f3f4; --muted: #86a7b1;
+  --line: #143d50; --accent: #3cc8c2; --accent-ink: #032029; --accent-soft: #0d3d4a; --wave: #2fb3b0;
+  --sand: #f0b47c; --sand-soft: #3a2a1c; --busy: #1d4456; --danger: #ef8a76; --danger-soft: #3a1f1b;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 32px rgba(0,0,0,.3);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Demo-Hinweis */
+.demo-bar { background: var(--deep-1); color: var(--deep-muted); font-size: 13px; border-bottom: 1px solid rgba(255,255,255,.06); }
+.demo-bar .wrap { display: flex; gap: 8px; align-items: center; padding-block: 8px; flex-wrap: wrap; }
+.demo-bar b { font-weight: 600; color: var(--deep-ink); }
+.tag { font-family: var(--f-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; padding: 2px 7px; border-radius: 99px; background: var(--sun); color: var(--deep-1); }
+
+/* Hero: Tiefsee-Streifen, unten atmende Wellen */
+header.hero { position: relative; overflow: hidden; color: var(--deep-ink); background:
+  radial-gradient(ellipse 60% 70% at 82% 38%, rgba(240,168,104,.22), transparent 60%),
+  linear-gradient(180deg, var(--deep-1) 0%, var(--deep-2) 100%); }
+.hero .wrap { padding-block: 22px 0; position: relative; z-index: 1; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 12px; color: var(--deep-ink); text-decoration: none; }
+.brand svg { width: 40px; height: 40px; flex: none; }
+.wordmark { font-family: var(--f-body); font-weight: 300; font-size: 25px; letter-spacing: .01em; line-height: 1; }
+.wordmark em { font-family: var(--f-display); font-style: italic; font-weight: 400; font-size: 1.12em; letter-spacing: 0; color: var(--wave); }
+.nav-meta { font-family: var(--f-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--deep-muted); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 32px; align-items: center; margin-top: clamp(40px, 7vw, 88px); }
+@media (max-width: 820px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } .orb-wrap { display: none; } }
+.eyebrow { font-family: var(--f-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--sun); }
+.hero h1 { font-size: clamp(48px, 8.5vw, 104px); line-height: .95; font-weight: 400; letter-spacing: -0.02em; margin-top: 14px; }
+.hero h1 em { color: var(--wave); }
+.hero p { color: var(--deep-muted); max-width: 46ch; margin: 22px 0 0; font-size: 18px; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-top: 30px; }
+.btn.light { background: var(--deep-ink); color: var(--deep-1); text-decoration: none; display: inline-block; }
+.hero-facts { font-family: var(--f-mono); font-size: 13px; color: var(--deep-muted); font-variant-numeric: tabular-nums; }
+.orb-wrap { display: grid; place-items: center; aspect-ratio: 1; max-width: 100%; position: relative; }
+.orb { width: 62%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #ffd9b0 0%, var(--sun) 45%, rgba(240,168,104,0) 72%); transform: scale(var(--s, .8)); opacity: .95; will-change: transform; }
+.orb-ring { position: absolute; width: 86%; aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(232,246,246,.18); transform: scale(var(--s, .8)); }
+.breath-label { position: absolute; bottom: 6%; left: 50%; transform: translateX(-50%); font-family: var(--f-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--deep-ink); display: flex; gap: 10px; align-items: center; white-space: nowrap; }
+.breath-label .count { color: var(--sun); font-weight: 500; min-width: 1ch; }
+.breath { position: relative; height: clamp(110px, 16vw, 170px); margin-top: 8px; }
+.breath canvas { width: 100%; height: 100%; display: block; }
+
+/* Hauptlayout */
+main .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 28px; padding-block: 24px 72px; align-items: start; }
+@media (max-width: 880px) { main .wrap { grid-template-columns: minmax(0, 1fr); } }
+
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 22px; transition: opacity .2s; }
+.steps { display: grid; gap: 16px; min-width: 0; }
+.step.locked { opacity: .5; pointer-events: none; }
+.step-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; }
+.step-no { font-family: var(--f-mono); font-size: 12px; color: var(--accent); border: 1px solid var(--accent); border-radius: 99px; width: 26px; height: 26px; display: inline-grid; place-items: center; flex: none; transform: translateY(-2px); }
+.step h2 { font-size: 27px; font-weight: 400; }
+.step-hint { margin-left: auto; color: var(--muted); font-size: 13px; text-align: right; }
+
+/* Dauer */
+.durations { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 620px) { .durations { grid-template-columns: minmax(0, 1fr); } }
+.dur { text-align: left; background: var(--bg); border: 1.5px solid var(--line); border-radius: 12px; padding: 16px; cursor: pointer; display: grid; gap: 4px; transition: border-color .15s, background .15s; }
+.dur:hover { border-color: var(--wave); }
+.dur[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.dur .len { font-family: var(--f-display); font-size: 40px; font-weight: 400; line-height: 1; }
+.dur .len small { font-size: 14px; font-weight: 400; color: var(--muted); margin-left: 3px; }
+.dur .name { font-weight: 600; margin-top: 6px; }
+.dur .desc { color: var(--muted); font-size: 14px; line-height: 1.4; }
+.dur .price { font-family: var(--f-mono); font-size: 14px; margin-top: 8px; font-variant-numeric: tabular-nums; }
+
+/* Kalender */
+.cal-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 22px; }
+@media (max-width: 720px) { .cal-layout { grid-template-columns: minmax(0, 1fr); } }
+.cal-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.cal-top h3 { font-size: 17px; font-weight: 600; font-family: var(--f-body); letter-spacing: 0; }
+.icon-btn { background: transparent; border: 1px solid var(--line); border-radius: 99px; width: 34px; height: 34px; cursor: pointer; display: grid; place-items: center; }
+.icon-btn:disabled { opacity: .35; cursor: default; }
+.icon-btn:not(:disabled):hover { border-color: var(--accent); }
+.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.cal-grid .dow { font-family: var(--f-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); text-align: center; padding: 4px 0; }
+.day { aspect-ratio: 1; max-width: 100%; border: 1px solid transparent; border-radius: 10px; background: transparent; cursor: pointer; display: grid; place-items: center; position: relative; font-variant-numeric: tabular-nums; font-size: 15px; }
+.day .dot { position: absolute; bottom: 6px; width: 5px; height: 5px; border-radius: 99px; }
+.day.free .dot { background: var(--accent); }
+.day.few .dot { background: var(--sand); }
+.day.full, .day.closed, .day.past { color: var(--muted); cursor: default; }
+.day.full { text-decoration: line-through; text-decoration-color: var(--busy); }
+.day.past, .day.closed { opacity: .45; }
+.day.free:hover, .day.few:hover { border-color: var(--line); background: var(--bg); }
+.day.today::after { content: ""; position: absolute; top: 5px; right: 6px; width: 4px; height: 4px; border-radius: 99px; background: var(--ink); opacity: .5; }
+.day[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.day[aria-pressed="true"] .dot { background: var(--accent-ink); }
+.day.loading { background: var(--surface-2); color: transparent; animation: pulse 1.2s ease-in-out infinite; cursor: default; }
+@keyframes pulse { 50% { opacity: .5; } }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; font-size: 12px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 7px; height: 7px; border-radius: 99px; display: inline-block; }
+
+.times-head { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.times-sub { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+.times { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+.time { font-family: var(--f-mono); font-variant-numeric: tabular-nums; font-size: 14px; border: 1.5px solid var(--line); background: var(--bg); border-radius: 10px; padding: 10px 6px; cursor: pointer; text-align: center; }
+.time:hover { border-color: var(--accent); }
+.time[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.empty { color: var(--muted); font-size: 14px; padding: 16px; border: 1px dashed var(--line); border-radius: 10px; }
+.sync { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); margin-top: 14px; font-family: var(--f-mono); }
+.sync i { width: 7px; height: 7px; border-radius: 99px; background: var(--accent); }
+.sync.busy i { background: var(--sand); animation: pulse 1s infinite; }
+
+/* Formular */
+.form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 620px) { .form { grid-template-columns: minmax(0, 1fr); } }
+.field { display: grid; gap: 6px; min-width: 0; }
+.field.full { grid-column: 1 / -1; }
+label { font-size: 14px; font-weight: 500; }
+label .opt { color: var(--muted); font-weight: 400; }
+input[type="text"], input[type="email"], input[type="tel"], select, textarea { font: inherit; color: var(--ink); background: var(--bg); border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; width: 100%; }
+textarea { min-height: 96px; resize: vertical; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+.field.invalid input { border-color: var(--danger); }
+.err { color: var(--danger); font-size: 13px; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--muted); line-height: 1.45; }
+.check input { margin-top: 3px; accent-color: var(--accent); width: 18px; height: 18px; flex: none; }
+.check strong { color: var(--ink); font-weight: 600; }
+
+/* Zahlung */
+.pay-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 620px) { .pay-options { grid-template-columns: minmax(0, 1fr); } }
+.pay { text-align: left; background: var(--bg); border: 1.5px solid var(--line); border-radius: 12px; padding: 16px; cursor: pointer; display: grid; gap: 4px; }
+.pay[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.pay .t { font-weight: 600; }
+.pay .d { color: var(--muted); font-size: 14px; line-height: 1.4; }
+.cta { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.btn { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 99px; padding: 13px 22px; font-weight: 600; cursor: pointer; font-size: 16px; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+.cta-note { color: var(--muted); font-size: 13px; }
+.alert { margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: var(--danger-soft); color: var(--danger); font-size: 14px; }
+
+/* Zusammenfassung */
+aside.summary { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 22px; box-shadow: var(--shadow); }
+@media (max-width: 880px) { aside.summary { position: static; } }
+.summary h3 { font-size: 17px; font-weight: 600; font-family: var(--f-body); letter-spacing: 0; margin-bottom: 14px; }
+.summary dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 14px; font-size: 14px; }
+.summary dt { color: var(--muted); }
+.summary dd { margin: 0; text-align: right; font-weight: 500; font-variant-numeric: tabular-nums; }
+.summary .total { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 14px; display: flex; justify-content: space-between; align-items: baseline; }
+.summary .total b { font-family: var(--f-display); font-size: 34px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.summary .fine { color: var(--muted); font-size: 12.5px; margin-top: 14px; line-height: 1.45; }
+
+/* Bestätigung */
+.confirm { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 28px; display: grid; gap: 18px; grid-column: 1 / -1; max-width: 720px; }
+.confirm h2 { font-size: clamp(32px, 5vw, 46px); font-weight: 400; }
+.code { font-family: var(--f-mono); font-size: 14px; background: var(--accent-soft); color: var(--ink); padding: 3px 10px; border-radius: 99px; }
+.status { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 99px; }
+.status.paid { background: var(--accent-soft); color: var(--accent); }
+.status.open { background: var(--sand-soft); color: var(--sand); }
+.bank { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 16px; padding: 16px; border: 1px dashed var(--line); border-radius: 12px; font-size: 14px; }
+.bank dt { color: var(--muted); }
+.bank dd { margin: 0; font-family: var(--f-mono); word-break: break-all; }
+.timeline { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
+.timeline li { display: flex; gap: 10px; align-items: flex-start; }
+.timeline li::before { content: ""; width: 8px; height: 8px; border-radius: 99px; background: var(--accent); margin-top: 7px; flex: none; }
+.timeline li.pending::before { background: var(--sand); }
+
+/* Modal */
+.modal { position: fixed; inset: 0; background: rgba(8, 22, 24, .55); display: grid; place-items: center; z-index: 50; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.modal-card { background: var(--surface); border-radius: var(--r); padding: 26px; width: min(420px, 100%); display: grid; gap: 14px; box-shadow: var(--shadow); }
+.modal-card h3 { font-size: 20px; font-weight: 600; font-family: var(--f-body); letter-spacing: 0; }
+.modal-card p { margin: 0; color: var(--muted); font-size: 14px; }
+.modal-amount { font-family: var(--f-display); font-size: 34px; font-weight: 400; }
+.spinner { width: 28px; height: 28px; border-radius: 99px; border: 3px solid var(--line); border-top-color: var(--accent); animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.modal-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+footer .wrap { padding-block: 24px 40px; color: var(--muted); font-size: 13px; display: flex; gap: 16px; flex-wrap: wrap; justify-content: space-between; border-top: 1px solid var(--line); }
+.link-btn { background: none; border: 0; padding: 0; color: var(--muted); text-decoration: underline; cursor: pointer; font-size: 13px; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+
+<div class="demo-bar"><div class="wrap"><span class="tag">Demo</span><span><b>Prototyp:</b> Kalender, Belegung und Zahlung sind simuliert. Es wird nichts abgebucht.</span></div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#booking" aria-label="ondasoul">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <defs><clipPath id="lgClip"><circle cx="24" cy="24" r="19"/></clipPath></defs>
+          <circle cx="24" cy="18" r="6" fill="#f0a868"/>
+          <g clip-path="url(#lgClip)">
+            <path d="M2 27 C 10 22, 16 32, 24 27 S 38 22, 46 27 V48 H2 Z" fill="#2fb3b0"/>
+            <path d="M2 33 C 10 29, 16 37, 24 33 S 38 29, 46 33 V48 H2 Z" fill="#0b6e80"/>
+          </g>
+          <circle cx="24" cy="24" r="19" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <span class="wordmark">onda<em>soul</em></span>
+      </a>
+      <span class="nav-meta">Breathwork · Berlin</span>
+    </nav>
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Verbundenes Atmen · 1:1 Sessions</div>
+        <h1>Atme wie das <em>Meer</em>.</h1>
+        <p>Ein, halten, aus. In einer begleiteten Breathwork-Session findest du zurück in deinen eigenen Rhythmus. Wähle einen freien Termin, wir halten den Raum.</p>
+        <div class="hero-cta">
+          <a class="btn light" href="#booking">Termin finden</a>
+          <span class="hero-facts">30 · 60 · 120 Min · ab 45 €</span>
+        </div>
+      </div>
+      <div class="orb-wrap" aria-hidden="true">
+        <div class="orb-ring" id="ring"></div>
+        <div class="orb" id="orb"></div>
+        <div class="breath-label"><span id="breathWord">einatmen</span><span class="count" id="breathCount">4</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="breath" aria-hidden="true"><canvas id="wave"></canvas></div>
+</header>
+
+<main id="booking">
+  <div class="wrap" id="app">
+    <div class="steps" id="steps">
+      <section class="step" id="step1">
+        <div class="step-head"><span class="step-no">1</span><h2>Wie lange möchtest du atmen?</h2></div>
+        <div class="durations" id="durations"></div>
+      </section>
+
+      <section class="step" id="step2">
+        <div class="step-head"><span class="step-no">2</span><h2>Datum und Uhrzeit</h2><span class="step-hint" id="calHint"></span></div>
+        <div class="cal-layout">
+          <div>
+            <div class="cal-top">
+              <button class="icon-btn" id="prevMonth" aria-label="Vorheriger Monat">‹</button>
+              <h3 id="monthLabel"></h3>
+              <button class="icon-btn" id="nextMonth" aria-label="Nächster Monat">›</button>
+            </div>
+            <div class="cal-grid" id="calGrid"></div>
+            <div class="legend">
+              <span><i style="background:var(--accent)"></i>freie Termine</span>
+              <span><i style="background:var(--sand)"></i>nur noch wenige</span>
+              <span><i style="background:var(--busy)"></i>ausgebucht / geschlossen</span>
+            </div>
+          </div>
+          <div>
+            <div class="times-head" id="timesHead">Uhrzeit</div>
+            <div class="times-sub" id="timesSub">Wähle zuerst einen Tag.</div>
+            <div class="times" id="times"></div>
+            <div class="sync" id="sync"><i></i><span>Kalender verbunden (Demo)</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="step locked" id="step3">
+        <div class="step-head"><span class="step-no">3</span><h2>Deine Angaben</h2></div>
+        <form class="form" id="form" novalidate>
+          <div class="field"><label for="name">Name</label><input type="text" id="name" autocomplete="name" placeholder="Vor- und Nachname"><span class="err" hidden id="nameErr">Bitte gib deinen Namen an.</span></div>
+          <div class="field"><label for="email">E-Mail</label><input type="email" id="email" autocomplete="email" placeholder="du@beispiel.de"><span class="err" hidden id="emailErr">Bitte gib eine gültige E-Mail-Adresse an.</span></div>
+          <div class="field"><label for="phone">Telefon <span class="opt">(optional)</span></label><input type="tel" id="phone" autocomplete="tel" placeholder="+49 …"></div>
+          <div class="field"><label for="exp">Erfahrung mit Breathwork</label>
+            <select id="exp"><option>Das ist meine erste Session</option><option>Ich habe es schon ein paarmal gemacht</option><option>Ich atme regelmäßig</option></select></div>
+          <div class="field full"><label for="msg">Was bringt dich zu uns? <span class="opt">(optional)</span></label><textarea id="msg" placeholder="Zum Beispiel: Ich möchte besser abschalten können, schlafe schlecht, suche Klarheit für eine Entscheidung …"></textarea></div>
+          <div class="field full">
+            <label class="check"><input type="checkbox" id="health"><span><strong>Gesundheitshinweis gelesen.</strong> Bei Schwangerschaft, Epilepsie, Herz-Kreislauf-Erkrankungen, Bluthochdruck oder psychischen Erkrankungen sprich bitte vorher mit deiner Ärztin oder deinem Arzt. Ich nehme eigenverantwortlich teil.</span></label>
+            <span class="err" hidden id="healthErr">Bitte bestätige den Gesundheitshinweis.</span>
+          </div>
+        </form>
+      </section>
+
+      <section class="step locked" id="step4">
+        <div class="step-head"><span class="step-no">4</span><h2>Bezahlen und buchen</h2></div>
+        <div class="pay-options">
+          <button class="pay" data-pay="paypal" aria-pressed="false"><span class="t">PayPal</span><span class="d">Sofort bezahlt. Dein Termin ist direkt fest gebucht.</span></button>
+          <button class="pay" data-pay="transfer" aria-pressed="false"><span class="t">Überweisung</span><span class="d">Wir halten den Termin 3 Tage für dich frei, bis das Geld da ist.</span></button>
+        </div>
+        <div class="cta">
+          <button class="btn" id="bookBtn" disabled>Kostenpflichtig buchen</button>
+          <span class="cta-note" id="ctaNote">Wähle eine Zahlungsart.</span>
+        </div>
+        <div class="alert" id="bookAlert" hidden></div>
+      </section>
+    </div>
+
+    <aside class="summary" id="summary">
+      <h3>Deine Session</h3>
+      <dl>
+        <dt>Session</dt><dd id="sSession">–</dd>
+        <dt>Datum</dt><dd id="sDate">–</dd>
+        <dt>Uhrzeit</dt><dd id="sTime">–</dd>
+        <dt>Ort</dt><dd>Studio, Oranienstr. 18</dd>
+        <dt>Zahlung</dt><dd id="sPay">–</dd>
+      </dl>
+      <div class="total"><span>Gesamt</span><b id="sTotal">–</b></div>
+      <p class="fine">Bitte komm 10 Minuten vorher, in bequemer Kleidung und mit leichtem Magen. Kostenlose Umbuchung bis 24 Stunden vor dem Termin.</p>
+    </aside>
+  </div>
+</main>
+
+<footer><div class="wrap"><span>ondasoul Breathwork · Prototyp · <a href="ondasoul-ci.html" style="color:var(--accent)">Logo &amp; Markenwelt</a></span><button class="link-btn" id="resetDemo">Demo-Buchungen in diesem Browser löschen</button></div></footer>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card" id="modalCard"></div></div>
+
+<script>
+/* ---------------------------------------------------------------
+   Konfiguration
+--------------------------------------------------------------- */
+const DURATIONS = [
+  { min: 30,  name: "Atempause",  desc: "Kurzer Reset für Nervensystem und Kopf.", price: 45 },
+  { min: 60,  name: "Atemreise",  desc: "Die klassische Session mit Ankommen, Atmen, Integration.", price: 80 },
+  { min: 120, name: "Deep Dive",  desc: "Lange, verbundene Atmung mit ausführlichem Nachgespräch.", price: 150 },
+];
+// Öffnungszeiten in Minuten ab Mitternacht, 0 = Sonntag (geschlossen)
+const OPEN = { 1: [540, 1140], 2: [540, 1140], 3: [540, 1140], 4: [600, 1200], 5: [540, 1080], 6: [600, 960] };
+const HOLIDAYS = { "2026-12-24": "Heiligabend", "2026-12-25": "1. Weihnachtstag", "2026-12-26": "2. Weihnachtstag", "2026-12-31": "Silvester", "2027-01-01": "Neujahr" };
+const BUFFER = 15;       // Minuten Integration/Lüften zwischen zwei Sessions
+const LEAD = 120;        // frühestens 2 Stunden im Voraus buchbar
+const MONTHS_AHEAD = 2;
+const STORE_KEY = "ondasoul.demo.bookings";
+
+/* ---------------------------------------------------------------
+   Hilfsfunktionen
+--------------------------------------------------------------- */
+const $ = (id) => document.getElementById(id);
+const pad = (n) => String(n).padStart(2, "0");
+const keyOf = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const fromKey = (k) => { const [y, m, d] = k.split("-").map(Number); return new Date(y, m - 1, d); };
+const hm = (min) => `${pad(Math.floor(min / 60))}:${pad(min % 60)}`;
+const euro = (n) => n.toLocaleString("de-DE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+const longDate = (k) => fromKey(k).toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" });
+const shortDate = (k) => fromKey(k).toLocaleDateString("de-DE", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+function seeded(str) { let h = 2166136261; for (const c of str) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return () => { h += 0x6d2b79f5; let t = h; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function loadBookings() { try { return JSON.parse(localStorage.getItem(STORE_KEY)) || []; } catch { return []; } }
+function saveBookings(list) { try { localStorage.setItem(STORE_KEY, JSON.stringify(list)); } catch {} }
+
+/* ---------------------------------------------------------------
+   Kalender-API (Mock)
+   In der echten Version: Google Calendar API
+   - getBusy  -> freebusy.query für den Studio-Kalender
+   - createEvent -> events.insert
+--------------------------------------------------------------- */
+const CalendarAPI = {
+  _fake(key) {
+    const dow = fromKey(key).getDay();
+    const hours = OPEN[dow];
+    if (!hours || HOLIDAYS[key]) return [];
+    const r = seeded("onda" + key);
+    if (r() < 0.07) return [{ start: hours[0], end: hours[1], title: "Workshop (ganztägig)" }];
+    const blocks = [];
+    const n = 1 + Math.floor(r() * 4);
+    for (let i = 0; i < n; i++) {
+      const len = [60, 90, 120, 60][Math.floor(r() * 4)];
+      const steps = Math.floor((hours[1] - hours[0] - len) / 30);
+      const s = hours[0] + Math.floor(r() * (steps + 1)) * 30;
+      const e = s + len;
+      if (!blocks.some((b) => s < b.end + BUFFER && e + BUFFER > b.start)) blocks.push({ start: s, end: e, title: "Belegt" });
+    }
+    return blocks;
+  },
+  async getBusy(keys) {
+    await sleep(350 + Math.random() * 400); // Netzwerk simulieren
+    const own = loadBookings();
+    const out = {};
+    for (const k of keys) {
+      out[k] = [...this._fake(k), ...own.filter((b) => b.date === k).map((b) => ({ start: b.start, end: b.end, title: "Gebucht" }))];
+    }
+    return out;
+  },
+  async createEvent(booking) {
+    await sleep(500);
+    const list = loadBookings(); list.push(booking); saveBookings(list);
+    return { id: "evt_" + booking.code };
+  },
+};
+
+/* ---------------------------------------------------------------
+   Payment-API (Mock)
+   In der echten Version: PayPal Orders API (create + capture)
+   bzw. Buchung mit Status "Zahlung offen" bei Überweisung
+--------------------------------------------------------------- */
+const PaymentAPI = {
+  paypal(amount) {
+    return new Promise((resolve) => {
+      openModal(`<div class="spinner"></div><h3>Weiterleitung zu PayPal</h3><p>Simulierte Zahlung, es wird keine echte Verbindung aufgebaut.</p>`);
+      setTimeout(() => {
+        openModal(`
+          <span class="tag" style="justify-self:start">Demo</span>
+          <h3 id="modalTitle">PayPal-Zahlung simulieren</h3>
+          <p>Hier würde sich das PayPal-Fenster öffnen. Wähle aus, wie die Zahlung ausgehen soll.</p>
+          <div class="modal-amount">${euro(amount)}</div>
+          <div class="modal-actions">
+            <button class="btn" id="payOk">Zahlung erfolgreich</button>
+            <button class="btn ghost" id="payCancel">Abbrechen</button>
+          </div>`);
+        $("payOk").onclick = () => { closeModal(); resolve({ ok: true, txn: "DEMO-" + Math.random().toString(36).slice(2, 10).toUpperCase() }); };
+        $("payCancel").onclick = () => { closeModal(); resolve({ ok: false }); };
+        $("payOk").focus();
+      }, 900);
+    });
+  },
+};
+
+function openModal(html) { $("modalCard").innerHTML = html; $("modal").hidden = false; }
+function closeModal() { $("modal").hidden = true; }
+
+/* ---------------------------------------------------------------
+   Verfügbarkeit
+--------------------------------------------------------------- */
+function freeSlots(key, dur, busy) {
+  const d = fromKey(key);
+  const hours = OPEN[d.getDay()];
+  if (!hours || HOLIDAYS[key]) return [];
+  const now = new Date();
+  const isToday = key === keyOf(now);
+  const nowMin = now.getHours() * 60 + now.getMinutes();
+  const out = [];
+  for (let s = hours[0]; s + dur <= hours[1]; s += 30) {
+    if (isToday && s < nowMin + LEAD) continue;
+    const e = s + dur;
+    if (busy.every((b) => e + BUFFER <= b.start || s >= b.end + BUFFER)) out.push(s);
+  }
+  return out;
+}
+
+/* ---------------------------------------------------------------
+   Zustand
+--------------------------------------------------------------- */
+const today = new Date(); today.setHours(0, 0, 0, 0);
+const state = { dur: 60, month: 0, date: null, slot: null, pay: null, busy: {}, loading: false };
+const durObj = () => DURATIONS.find((d) => d.min === state.dur);
+
+/* ---------------------------------------------------------------
+   Schritt 1: Dauer
+--------------------------------------------------------------- */
+function renderDurations() {
+  $("durations").innerHTML = DURATIONS.map((d) => `
+    <button class="dur" data-min="${d.min}" aria-pressed="${d.min === state.dur}">
+      <span class="len">${d.min}<small>Min</small></span>
+      <span class="name">${d.name}</span>
+      <span class="desc">${d.desc}</span>
+      <span class="price">${euro(d.price)}</span>
+    </button>`).join("");
+  $("durations").querySelectorAll(".dur").forEach((b) => b.onclick = () => {
+    state.dur = Number(b.dataset.min);
+    renderDurations();
+    // gewählte Uhrzeit prüfen: passt die neue Dauer noch?
+    if (state.date && state.slot != null && !freeSlots(state.date, state.dur, state.busy[state.date] || []).includes(state.slot)) state.slot = null;
+    renderCalendar(); renderTimes(); update();
+  });
+}
+
+/* ---------------------------------------------------------------
+   Schritt 2: Kalender
+--------------------------------------------------------------- */
+function monthStart() { return new Date(today.getFullYear(), today.getMonth() + state.month, 1); }
+function monthKeys() {
+  const m = monthStart(); const days = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
+  return Array.from({ length: days }, (_, i) => keyOf(new Date(m.getFullYear(), m.getMonth(), i + 1)));
+}
+async function loadMonth() {
+  const keys = monthKeys().filter((k) => !(k in state.busy));
+  if (!keys.length) return;
+  state.loading = true; setSync(true, "Prüfe Belegung im Kalender …"); renderCalendar();
+  const res = await CalendarAPI.getBusy(keys);
+  Object.assign(state.busy, res);
+  state.loading = false; setSync(false, "Kalender synchronisiert (Demo)"); renderCalendar();
+}
+function setSync(busy, text) { $("sync").classList.toggle("busy", busy); $("sync").querySelector("span").textContent = text; }
+
+function dayStatus(k) {
+  const d = fromKey(k);
+  if (d < today) return "past";
+  if (!OPEN[d.getDay()] || HOLIDAYS[k]) return "closed";
+  if (!(k in state.busy)) return "loading";
+  const n = freeSlots(k, state.dur, state.busy[k]).length;
+  return n === 0 ? "full" : n <= 3 ? "few" : "free";
+}
+
+function renderCalendar() {
+  const m = monthStart();
+  $("monthLabel").textContent = m.toLocaleDateString("de-DE", { month: "long", year: "numeric" });
+  $("prevMonth").disabled = state.month <= 0;
+  $("nextMonth").disabled = state.month >= MONTHS_AHEAD;
+  const offset = (m.getDay() + 6) % 7;
+  let html = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].map((d) => `<div class="dow">${d}</div>`).join("");
+  html += "<div></div>".repeat(offset);
+  for (const k of monthKeys()) {
+    const st = state.loading && dayStatus(k) === "loading" ? "loading" : dayStatus(k);
+    const day = fromKey(k).getDate();
+    const sel = k === state.date;
+    const label = { free: "freie Termine", few: "nur noch wenige Termine", full: "ausgebucht", closed: HOLIDAYS[k] || "geschlossen", past: "vergangen", loading: "wird geladen" }[st];
+    const clickable = st === "free" || st === "few";
+    html += `<button class="day ${st}${k === keyOf(today) ? " today" : ""}" data-key="${k}" aria-pressed="${sel}" aria-label="${longDate(k)}, ${label}" title="${label}" ${clickable ? "" : "disabled"}>${day}${clickable ? '<span class="dot"></span>' : ""}</button>`;
+  }
+  $("calGrid").innerHTML = html;
+  $("calGrid").querySelectorAll(".day:not([disabled])").forEach((b) => b.onclick = () => {
+    state.date = b.dataset.key; state.slot = null; renderCalendar(); renderTimes(); update();
+  });
+  $("calHint").textContent = `${state.dur} Min · ${BUFFER} Min Puffer`;
+}
+
+function renderTimes() {
+  if (!state.date) { $("timesHead").textContent = "Uhrzeit"; $("timesSub").textContent = "Wähle zuerst einen Tag."; $("times").innerHTML = ""; return; }
+  const slots = freeSlots(state.date, state.dur, state.busy[state.date] || []);
+  $("timesHead").textContent = longDate(state.date);
+  $("timesSub").textContent = slots.length ? `${slots.length} freie Startzeiten für ${state.dur} Minuten` : "";
+  $("times").innerHTML = slots.length
+    ? slots.map((s) => `<button class="time" data-s="${s}" aria-pressed="${s === state.slot}" title="${hm(s)}–${hm(s + state.dur)}">${hm(s)}</button>`).join("")
+    : `<div class="empty">An diesem Tag ist für ${state.dur} Minuten nichts mehr frei. Probier eine kürzere Session oder einen anderen Tag.</div>`;
+  $("times").querySelectorAll(".time").forEach((b) => b.onclick = () => { state.slot = Number(b.dataset.s); renderTimes(); update(); });
+}
+
+$("prevMonth").onclick = () => { state.month--; renderCalendar(); loadMonth(); };
+$("nextMonth").onclick = () => { state.month++; renderCalendar(); loadMonth(); };
+
+/* ---------------------------------------------------------------
+   Schritt 3 + 4: Formular und Zahlung
+--------------------------------------------------------------- */
+const validEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+function formValid(show) {
+  const checks = [
+    ["name", $("name").value.trim().length >= 2],
+    ["email", validEmail($("email").value.trim())],
+    ["health", $("health").checked],
+  ];
+  if (show) checks.forEach(([id, ok]) => { $(id + "Err").hidden = ok; $(id).closest(".field").classList.toggle("invalid", !ok); });
+  return checks.every(([, ok]) => ok);
+}
+["name", "email", "health"].forEach((id) => $(id).addEventListener(id === "health" ? "change" : "input", () => {
+  if (!$(id + "Err").hidden) formValid(true);
+  update();
+}));
+$("form").addEventListener("submit", (e) => e.preventDefault());
+
+document.querySelectorAll(".pay").forEach((b) => b.onclick = () => {
+  state.pay = b.dataset.pay;
+  document.querySelectorAll(".pay").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  update();
+});
+
+function update() {
+  const d = durObj();
+  const hasSlot = state.date && state.slot != null;
+  $("step3").classList.toggle("locked", !hasSlot);
+  $("step4").classList.toggle("locked", !hasSlot);
+  $("sSession").textContent = `${d.name}, ${d.min} Min`;
+  $("sDate").textContent = state.date ? shortDate(state.date) : "–";
+  $("sTime").textContent = hasSlot ? `${hm(state.slot)}–${hm(state.slot + d.min)}` : "–";
+  $("sPay").textContent = state.pay === "paypal" ? "PayPal" : state.pay === "transfer" ? "Überweisung" : "–";
+  $("sTotal").textContent = euro(d.price);
+  const ok = hasSlot && state.pay;
+  $("bookBtn").disabled = !ok;
+  $("bookBtn").textContent = `Kostenpflichtig buchen · ${euro(d.price)}`;
+  $("ctaNote").textContent = !hasSlot ? "Wähle zuerst einen Termin." : !state.pay ? "Wähle eine Zahlungsart." : state.pay === "paypal" ? "Du wirst zu PayPal weitergeleitet." : "Du bekommst danach die Bankdaten.";
+}
+
+$("bookBtn").onclick = async () => {
+  $("bookAlert").hidden = true;
+  if (!formValid(true)) { $("step3").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+  const d = durObj();
+  const btn = $("bookBtn"); btn.disabled = true; btn.textContent = "Prüfe Verfügbarkeit …";
+
+  // 1. Slot erneut gegen den Kalender prüfen (jemand anderes könnte schneller gewesen sein)
+  const fresh = await CalendarAPI.getBusy([state.date]);
+  state.busy[state.date] = fresh[state.date];
+  if (!freeSlots(state.date, d.min, fresh[state.date]).includes(state.slot)) {
+    showAlert("Dieser Termin wurde gerade vergeben. Bitte wähle eine andere Uhrzeit.");
+    state.slot = null; renderCalendar(); renderTimes(); update(); return;
+  }
+
+  // 2. Zahlung
+  let payment;
+  if (state.pay === "paypal") {
+    payment = await PaymentAPI.paypal(d.price);
+    if (!payment.ok) { showAlert("Zahlung abgebrochen. Dein Termin ist noch nicht gebucht, du kannst es erneut versuchen."); update(); return; }
+  } else {
+    payment = { ok: true, txn: null };
+  }
+
+  // 3. Termin im Kalender eintragen
+  btn.textContent = "Trage Termin ein …";
+  const code = "OS-" + Array.from({ length: 5 }, () => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.floor(Math.random() * 32)]).join("");
+  const booking = {
+    code, date: state.date, start: state.slot, end: state.slot + d.min, duration: d.min, session: d.name, price: d.price,
+    name: $("name").value.trim(), email: $("email").value.trim(), phone: $("phone").value.trim(), experience: $("exp").value, message: $("msg").value.trim(),
+    payment: state.pay, status: state.pay === "paypal" ? "bezahlt" : "reserviert", txn: payment.txn, createdAt: new Date().toISOString(),
+  };
+  await CalendarAPI.createEvent(booking);
+  showConfirmation(booking);
+};
+function showAlert(t) { $("bookAlert").textContent = t; $("bookAlert").hidden = false; }
+
+/* ---------------------------------------------------------------
+   Bestätigung
+--------------------------------------------------------------- */
+function showConfirmation(b) {
+  const paid = b.status === "bezahlt";
+  const deadline = new Date(); deadline.setDate(deadline.getDate() + 3);
+  $("app").innerHTML = `
+    <section class="confirm" id="confirm" tabindex="-1">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <span class="status ${paid ? "paid" : "open"}">${paid ? "Bezahlt und gebucht" : "Reserviert, Zahlung offen"}</span>
+        <span class="code">${b.code}</span>
+      </div>
+      <h2>${paid ? "Wir freuen uns auf dich" : "Fast geschafft"}, ${esc(b.name.split(" ")[0])}.</h2>
+      <dl class="bank" style="border-style:solid">
+        <dt>Session</dt><dd style="font-family:var(--f-body)">${b.session}, ${b.duration} Min</dd>
+        <dt>Termin</dt><dd style="font-family:var(--f-body)">${longDate(b.date)}, ${hm(b.start)}–${hm(b.end)} Uhr</dd>
+        <dt>Ort</dt><dd style="font-family:var(--f-body)">Studio, Oranienstr. 18</dd>
+        <dt>Betrag</dt><dd style="font-family:var(--f-body)">${euro(b.price)}${paid ? ` · PayPal ${b.txn}` : ""}</dd>
+      </dl>
+      ${paid ? "" : `
+      <div>
+        <p style="margin:0 0 10px">Bitte überweise den Betrag bis <strong>${deadline.toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" })}</strong>. Danach geben wir den Termin wieder frei.</p>
+        <dl class="bank">
+          <dt>Empfänger</dt><dd>ondasoul Breathwork</dd>
+          <dt>IBAN</dt><dd>DE00 0000 0000 0000 0000 00 <span class="tag">Demo</span></dd>
+          <dt>BIC</dt><dd>DEMODEXXX</dd>
+          <dt>Betrag</dt><dd>${euro(b.price)}</dd>
+          <dt>Verwendungszweck</dt><dd>${b.code}</dd>
+        </dl>
+      </div>`}
+      <ul class="timeline">
+        <li>Termin im Studio-Kalender eingetragen (Demo)</li>
+        <li class="${paid ? "" : "pending"}">${paid ? "Zahlung über PayPal bestätigt" : "Wartet auf deine Überweisung"}</li>
+        <li class="pending">Bestätigung per E-Mail an ${esc(b.email)} (in der echten Version)</li>
+      </ul>
+      <div class="cta" style="margin-top:0">
+        <button class="btn" id="again">Weitere Session buchen</button>
+      </div>
+    </section>`;
+  $("again").onclick = () => location.reload();
+  $("confirm").focus();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+$("resetDemo").onclick = () => { saveBookings([]); location.reload(); };
+
+/* ---------------------------------------------------------------
+   Atmende Welle im Hero (4 Sek. ein, 2 halten, 6 aus)
+--------------------------------------------------------------- */
+(function wave() {
+  const c = $("wave"), ctx = c.getContext("2d");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const PHASES = [["einatmen", 4], ["halten", 2], ["ausatmen", 6]];
+  const CYCLE = 12;
+  function size() { const r = c.getBoundingClientRect(); c.width = r.width * devicePixelRatio; c.height = r.height * devicePixelRatio; }
+  function amp(t) { // 0..1
+    const x = t % CYCLE;
+    if (x < 4) return 0.5 - 0.5 * Math.cos(Math.PI * x / 4);
+    if (x < 6) return 1;
+    return 0.5 + 0.5 * Math.cos(Math.PI * (x - 6) / 6);
+  }
+  function phase(t) { let x = t % CYCLE; for (const [w, l] of PHASES) { if (x < l) return [w, Math.ceil(l - x)]; x -= l; } return PHASES[0]; }
+  const orb = $("orb"), ring = $("ring");
+  function draw(ts) {
+    const t = reduce ? 5 : ts / 1000;
+    const w = c.width, h = c.height, b = amp(t);
+    const css = getComputedStyle(document.documentElement);
+    ctx.clearRect(0, 0, w, h);
+    // drei Wellenschichten, die beim Einatmen steigen; die vorderste hat die Seitenfarbe und geht nahtlos in den Inhalt über
+    const layers = [
+      { col: "rgba(47,179,176,.35)", base: 0.38, amp: 0.13, len: 1.6, sp: 0.35, ph: 0 },
+      { col: "rgba(11,110,128,.75)", base: 0.55, amp: 0.11, len: 2.3, sp: -0.45, ph: 2 },
+      { col: css.getPropertyValue("--bg").trim(), base: 0.74, amp: 0.09, len: 1.9, sp: 0.55, ph: 4 },
+    ];
+    layers.forEach((L) => {
+      const lift = (1 - b) * 0.16;
+      ctx.beginPath(); ctx.moveTo(0, h);
+      for (let x = 0; x <= w; x += 4) {
+        const p = x / w;
+        const y = h * (L.base + lift) + Math.sin(p * Math.PI * 2 * L.len + t * L.sp + L.ph) * h * L.amp * (0.6 + 0.4 * b);
+        ctx.lineTo(x, y);
+      }
+      ctx.lineTo(w, h); ctx.closePath();
+      ctx.fillStyle = L.col; ctx.fill();
+    });
+    const s = 0.72 + 0.28 * b;
+    orb.style.setProperty("--s", s); ring.style.setProperty("--s", 0.85 + 0.15 * b);
+    const [word, n] = phase(t);
+    $("breathWord").textContent = word; $("breathCount").textContent = reduce ? "" : n;
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  size(); addEventListener("resize", size);
+  requestAnimationFrame(draw);
+})();
+
+/* ---------------------------------------------------------------
+   Start: Kalender laden und ersten freien Tag vorauswählen
+--------------------------------------------------------------- */
+renderDurations(); renderCalendar(); renderTimes(); update();
+loadMonth().then(async () => {
+  let first = monthKeys().find((k) => ["free", "few"].includes(dayStatus(k)));
+  if (!first && state.month < MONTHS_AHEAD) { state.month++; await loadMonth(); first = monthKeys().find((k) => ["free", "few"].includes(dayStatus(k))); }
+  if (first) { state.date = first; renderCalendar(); renderTimes(); update(); }
+});
+</script>
+
+</body>
+</html>
